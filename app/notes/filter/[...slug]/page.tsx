@@ -7,11 +7,11 @@ import {
 import NotesClient from "@/app/notes/filter/[...slug]/Notes.client";
 
 type Props = {
-  params: { slug: string[] };
+  params: Promise<{ slug: string[] }>;
 };
 
 export default async function Notes({ params }: Props) {
-  const slug = params.slug;
+  const { slug } = await params;
   const raw = slug?.[0] ?? "all";
   const filter = raw.toLowerCase() === "all" ? undefined : raw;
   const queryClient = new QueryClient();
