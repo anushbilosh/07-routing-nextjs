@@ -16,12 +16,13 @@ export default function NoteDetailsClient({ id }: NoteDetailsClientProps) {
   } = useQuery({
     queryKey: ["note", id],
     queryFn: () => fetchNoteById(id),
+    enabled: !!id,
     refetchOnMount: false,
   });
 
   if (isLoading) return <p>Loading note...</p>;
   if (error || !note) return <p>Failed to load note.</p>;
-
+  const formattedDate = note.createdAt && `Created at: ${note.createdAt}`;
   return (
     <div className={styles.container}>
       <div className={styles.item}>
@@ -29,7 +30,7 @@ export default function NoteDetailsClient({ id }: NoteDetailsClientProps) {
           <h2>{note.title}</h2>
         </div>
         <p className={styles.content}>{note.content}</p>
-        <p className={styles.date}>{note.createdAt}</p>
+        <p className={styles.date}>{formattedDate}</p>
       </div>
     </div>
   );

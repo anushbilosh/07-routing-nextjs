@@ -1,23 +1,35 @@
+"use client";
+
 import { useEffect } from "react";
 import type { PropsWithChildren } from "react";
 import { createPortal } from "react-dom";
+import { useRouter } from "next/navigation";
 import css from "./Modal.module.css";
 
 export interface ModalProps {
   onClose: () => void;
+  children: React.ReactNode;
 }
 
-export default function Modal({
-  onClose,
-  children,
-}: PropsWithChildren<ModalProps>) {
+export default function Modal({ onClose, children }: ModalProps) {
+  const router = useRouter();
+  const close = () => router.back();
+
+  useEffect(() => {
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previousOverflow || "";
+    };
+  }, []);
+
   useEffect(() => {
     function handleKey(e: KeyboardEvent) {
       if (e.key === "Escape") onClose();
     }
     window.addEventListener("keydown", handleKey);
     return () => window.removeEventListener("keydown", handleKey);
-  }, [onClose]);
+  }, [onClose, close]);
 
   function handleBackdrop(e: React.MouseEvent<HTMLDivElement>) {
     if (e.target === e.currentTarget) onClose();

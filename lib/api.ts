@@ -7,6 +7,7 @@ const TOKEN = process.env.NEXT_PUBLIC_NOTEHUB_TOKEN;
 export interface NoteServiceProps {
   query: string;
   page: number;
+  tag?: NoteTag | string;
 }
 
 export interface FetchNotesResponse {
@@ -20,12 +21,13 @@ export interface CreateNoteProp {
   tag: NoteTag;
 }
 
-export const fetchNotes = async ({ query, page }: NoteServiceProps) => {
+export const fetchNotes = async ({ query, page, tag }: NoteServiceProps) => {
   const res = await axios.get<FetchNotesResponse>(`${BASE_URL}/notes`, {
     params: {
       search: query,
       page,
       perPage: 12,
+      tag,
     },
     headers: {
       Authorization: `Bearer ${TOKEN}`,

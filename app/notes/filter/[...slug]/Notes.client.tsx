@@ -14,13 +14,17 @@ import NoteForm from "@/components/NoteForm/NoteForm";
 
 import { fetchNotes } from "@/lib/api";
 
-export default function NotesClient() {
+interface NoteClientProps {
+  filter?: string;
+}
+
+export default function NotesClient({ filter }: NoteClientProps) {
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(1);
   const [isModalOpened, setIsModalOpened] = useState(false);
   const { data } = useQuery({
-    queryKey: ["note", query, page],
-    queryFn: () => fetchNotes({ query, page }),
+    queryKey: ["notes", { query, page, tag: filter }],
+    queryFn: () => fetchNotes({ query, page, tag: filter }),
     placeholderData: keepPreviousData,
   });
 
